@@ -2,7 +2,7 @@
 
 **الموقع: https://prince8013.github.io/mr-network-cybersecurity/**
 
-أدوات أمن سيبراني و OSINT مفتوحة المصدر بواجهة عربية، مع أدوات تفاعلية تعمل بالكامل في المتصفح — من غير سيرفر، ومن غير حساب، ومن غير أي API key.
+أدوات أمن سيبراني و OSINT مفتوحة المصدر بواجهة عربية، مع معمل أدوات تفاعلي (19 أداة) بيعمل بالكامل في المتصفح — من غير سيرفر، ومن غير حساب، ومن غير أي API key. وفيه قسم لأنظمة التشغيل بيوزّع 67 أداة مفتوحة المصدر على 8 أنظمة.
 
 ![الصفحة الرئيسية](docs/assets/readme-hero.png)
 *الصفحة الرئيسية — ثيم أسود وسماوي، خط Cairo وOrbitron، وأدوات مقسّمة على ثلاث فئات.*
@@ -26,6 +26,49 @@
 ### مولّد السياسة
 ![مولّد السياسة](docs/assets/tool-policy.png)
 *نص سياسة عربي كامل قابل للتعديل، مع تنزيل PDF أو نص.*
+
+## معمل الأدوات — 19 أداة في المتصفح
+
+![معمل الأدوات](docs/assets/shot-tools-index.png)
+*صفحة المعمل: بحث فوري، 4 فئات، و19 أداة. كل أداة بتحسب نتيجتها جوه المتصفح، ومفيش أي بيانات بتتبعت لأي سيرفر.*
+
+| الأداة | بتعمل إيه | الرابط |
+|---|---|---|
+| مولّد كلمات المرور | كلمة عشوائية بـ crypto.getRandomValues + حساب وقت الكسر فعليًا | [password-generator](https://prince8013.github.io/mr-network-cybersecurity/tools/password-generator.html) |
+| تشفير AES-256-GCM | تشفير وفك تشفير بكلمة سر (PBKDF2 250 ألف دورة) عبر Web Crypto | [aes-encrypt](https://prince8013.github.io/mr-network-cybersecurity/tools/aes-encrypt.html) |
+| فاحص JWT | فك الهيدر والحمولة، فحص التوقيع HS256، وحساب الانتهاء | [jwt-inspector](https://prince8013.github.io/mr-network-cybersecurity/tools/jwt-inspector.html) |
+| Base64 / URL / Hex | تحويل في الاتجاهين مع كشف الترميز تلقائيًا | [encoding](https://prince8013.github.io/mr-network-cybersecurity/tools/encoding.html) |
+| هاش SHA-256/512 | حساب الهاش محليًا ومقارنته بقيمة معروفة | [hashing](https://prince8013.github.io/mr-network-cybersecurity/tools/hashing.html) |
+| كاشف الأسرار | أنماط AWS/GitHub/Stripe ومفاتيح خاصة وبطاقات وأرقام قومية | [secrets-scanner](https://prince8013.github.io/mr-network-cybersecurity/tools/secrets-scanner.html) |
+| محلّل هيدرز الإيميل | SPF وDKIM وDMARC وReceived وFrom وReply-To مع تحذيرات | [email-headers](https://prince8013.github.io/mr-network-cybersecurity/tools/email-headers.html) |
+| كاشف الروابط المشبوهة | نطاق فرعي مشابه، IDN، IP في الرابط، وكلمات استدراج، بدرجة خطر | [link-checker](https://prince8013.github.io/mr-network-cybersecurity/tools/link-checker.html) |
+| حاسبة CIDR | الشبكة والبث والقناع وعدد الأجهزة وتقسيم الشبكات | [cidr-calculator](https://prince8013.github.io/mr-network-cybersecurity/tools/cidr-calculator.html) |
+| مولّد SPF/DMARC/DKIM | سجلات DNS جاهزة حسب مزوّد البريد وسياسة DMARC | [email-dns-records](https://prince8013.github.io/mr-network-cybersecurity/tools/email-dns-records.html) |
+| مولّد جدار حماية | قواعد ufw وiptables من نفس المنافذ والسماح/المنع | [firewall-rules](https://prince8013.github.io/mr-network-cybersecurity/tools/firewall-rules.html) |
+| مولّد WireGuard + QR | مفاتيح X25519 حقيقية (tweetnacl) وإعداد كامل وكود QR | [wireguard-config](https://prince8013.github.io/mr-network-cybersecurity/tools/wireguard-config.html) |
+| مصفوفة المخاطر 5×5 | احتمال × أثر ← درجة ومستوى وخطة معالجة، وتصدير CSV | [risk-matrix](https://prince8013.github.io/mr-network-cybersecurity/tools/risk-matrix.html) |
+| حاسبة CVSS 3.1 | الدرجة الأساسية والأثر وقابلية الاستغلال والمتجه بالمعادلات الرسمية | [cvss-calculator](https://prince8013.github.io/mr-network-cybersecurity/tools/cvss-calculator.html) |
+| مولّد سياسة خصوصية GDPR | سياسة عربية كاملة حسب النشاط والبيانات، قابلة للتعديل وPDF | [privacy-policy](https://prince8013.github.io/mr-network-cybersecurity/tools/privacy-policy.html) |
+| فحص جاهزية ISO 27001 | 30 سؤال في 10 ضوابط من Annex A ← نسبة جاهزية وخطة إغلاق الفجوات | [iso27001-readiness](https://prince8013.github.io/mr-network-cybersecurity/tools/iso27001-readiness.html) |
+
+![مولّد كلمات المرور](docs/assets/tool-password.png)
+*مولّد كلمات المرور: كلمة عشوائية حقيقية + وقت الكسر محسوب من عدد الاحتمالات وسرعة التخمين.*
+
+![حاسبة CVSS](docs/assets/tool-cvss.png)
+*CVSS 3.1: الدرجة الأساسية 9.8 لـ AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H — نفس معادلات FIRST.*
+
+![فحص ISO 27001](docs/assets/tool-iso.png)
+*فحص الجاهزية: 30 سؤال في 10 ضوابط، النتيجة نسبة مئوية وخطة إغلاق فجوات قابلة للتنزيل.*
+
+## الأدوات على أنظمة التشغيل — 67 أداة
+
+![قسم أنظمة التشغيل](docs/assets/shot-os.png)
+*قسم أنظمة التشغيل: Windows وLinux وmacOS وAndroid وiOS والراوترات والأنظمة المدمجة والسيرفرات، وكل أداة بلينك مستودعها الرسمي وترخيصها.*
+
+![جدول المقارنة](docs/assets/shot-os-table.png)
+*جدول المقارنة: الأداة في صف والنظام في عمود، والفلتر يعرض أدوات نظامك بس — اللقطة بعد اختيار Linux.*
+
+[الصفحة الكاملة](https://prince8013.github.io/mr-network-cybersecurity/os.html)
 
 ## دليل الأدوات والواجهة المحلية
 
@@ -110,7 +153,9 @@ mr-network-cybersecurity/
 │   ├── self-assessment.html       تقييم الجاهزية (20 سؤال + PDF)
 │   ├── domain-check.html          فحص الدومين (DNS-over-HTTPS)
 │   ├── policy.html                مولّد سياسة أمن المعلومات
-│   └── assets/                    التصميم، الخطوط، واللقطات
+│   ├── os.html                    الأدوات على أنظمة التشغيل + جدول المقارنة
+│   ├── tools/                     معمل الأدوات (19 صفحة + صفحة الفهرس)
+│   └── assets/                    التصميم، الخطوط، اللقطات، ومكتبات محلية (qrcode, tweetnacl)
 ├── tools/mrnetwork-osint/         وحدة الأدوات المحلية
 ├── LICENSES/                      نصوص رخص الأطراف الثالثة
 ├── LICENSE / LICENSE-AR.md        Mr Network License 1.0
