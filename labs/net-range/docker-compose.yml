@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx:alpine
+    networks: [range]
+  api:
+    image: python:3.12-alpine
+    command: ["python", "-m", "http.server", "5000"]
+    networks: [range]
+  db:
+    image: redis:7-alpine
+    networks: [range]
+  tools:
+    image: alpine:3.20
+    command: ["sh", "-lc", "apk add --no-cache nmap curl netcat-openbsd && sleep infinity"]
+    networks: [range]
+    profiles: ["tools"]
+networks:
+  range:
+    name: mn-range-net
+    driver: bridge
+    internal: true

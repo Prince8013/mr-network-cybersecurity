@@ -1,0 +1,14 @@
+# هدف ويب تدريبي — منفذ واحد فقط على 127.0.0.1، مفيش أي وصول من الشبكة الخارجية
+services:
+  web-target:
+    build: .
+    container_name: mn-web-target
+    ports:
+      - "127.0.0.1:8081:3000"
+    networks:
+      - labnet
+    restart: unless-stopped
+networks:
+  labnet:
+    name: mn-lab-net
+    driver: bridge

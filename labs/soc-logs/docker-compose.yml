@@ -1,0 +1,12 @@
+services:
+  soc:
+    build: .
+    container_name: mn-soc
+    volumes:
+      - ./logs:/var/log
+    networks: [socnet]
+networks:
+  socnet:
+    name: mn-soc-net
+    driver: bridge
+    internal: true
