@@ -1,12 +1,39 @@
 # Mr Network Cybersecurity
 
-أدوات أمن سيبراني و OSINT مفتوحة المصدر، ملفوفة بغلاف واحد وواجهة عربية RTL،
-بتشتغل على جهازك من غير سيرفر مدفوع ومن غير أي API key.
+**الموقع: https://prince8013.github.io/mr-network-cybersecurity/**
 
-- صفحة الهبوط: `docs/index.html`
-- دليل الأدوات والتشغيل: `docs/tools.html`
-- الوحدة الجاهزة للنقل لأي مشروع: `tools/mrnetwork-osint/`
+أدوات أمن سيبراني و OSINT مفتوحة المصدر بواجهة عربية، مع أدوات تفاعلية تعمل بالكامل في المتصفح — من غير سيرفر، ومن غير حساب، ومن غير أي API key.
 
+![الصفحة الرئيسية](docs/assets/readme-hero.png)
+*الصفحة الرئيسية — ثيم أسود وسماوي، خط Cairo وOrbitron، وأدوات مقسّمة على ثلاث فئات.*
+
+## الأدوات التفاعلية (تعمل في المتصفح مباشرة)
+
+| الأداة | بتعمل إيه | الرابط |
+|---|---|---|
+| تقييم جاهزية شركتك | 20 سؤال في 5 محاور ← درجة من 100 + أهم 3 نقاط ضعف + توصيات + تقرير PDF | [self-assessment.html](https://prince8013.github.io/mr-network-cybersecurity/self-assessment.html) |
+| افحص دومينك دلوقتي | A وMX وSPF وDMARC وDKIM وCAA وNS عبر DNS-over-HTTPS، بدرجة من 100 وشرح عربي | [domain-check.html](https://prince8013.github.io/mr-network-cybersecurity/domain-check.html) |
+| مولّد سياسة أمن المعلومات | سياسة عربية كاملة (10 أقسام) حسب حجم الشركة والقطاع والصرامة، قابلة للتعديل وPDF | [policy.html](https://prince8013.github.io/mr-network-cybersecurity/policy.html) |
+
+### تقييم الجاهزية
+![تقييم الجاهزية](docs/assets/tool-assessment.png)
+*20 سؤال في 5 محاور، درجة من 100 وتوصيات ملموسة، وتقرير PDF بهوية Mr Network.*
+
+### فحص الدومين
+![فحص الدومين](docs/assets/tool-domain.png)
+*فحص حقيقي على example.com عبر Cloudflare DoH: A وNS وSPF وDMARC وDKIM وCAA، مع شرح لكل نتيجة.*
+
+### مولّد السياسة
+![مولّد السياسة](docs/assets/tool-policy.png)
+*نص سياسة عربي كامل قابل للتعديل، مع تنزيل PDF أو نص.*
+
+## دليل الأدوات والواجهة المحلية
+
+![دليل الأدوات](docs/assets/readme-tools.png)
+*صفحة الأدوات — دليل التثبيت والتشغيل وحدود كل أداة.*
+
+![الواجهة المحلية](docs/assets/shot-home.png)
+*الواجهة المحلية (تعمل على جهازك): اختيار الأداة، إدخال القيمة، نتائج لايف، تصدير JSON/CSV.*
 
 ## الفئات التلاتة
 
@@ -20,34 +47,31 @@
 | Whois | example.com: مسجّل 1995-08-14، ينتهي 2027-08-13، السيرفر whois.verisign-grs.com |
 | RDAP | example.com: clientTransferProhibited، السيرفرات ELLIOTT وHERA على Cloudflare |
 
-**٢) أدوات بترخيصها (7):** الجدول تحت.
+**٢) أدوات بترخيصها (7 أدوات، خارجية — كودها مش في المستودع):**
 
-**٣) الفحص الهجومي المرخّص (بإذن كتابي فقط، هدف الاختبار سيرفر محلي 127.0.0.1:9099):**
+| الأداة | الرخصة | نتيجة الاختبار |
+|---|---|---|
+| Sherlock | MIT | 4 نتائج لـ johndoe: GitHub، Reddit، Pinterest، Telegram |
+| Maigret | MIT | 73 نتيجة لـ johndoe، منها إنستجرام |
+| Holehe | GPL-3.0 | 6 مواقع من 121 لـ johndoe@example.com |
+| user-scanner | MIT | 465 نتيجة (محتاجة مراجعة — فيها إيجابيات كاذبة) |
+| WhatsMyName | CC BY-SA 4.0 | 3 نتائج من 6 مواقع (الفحص كود المشروع، والبيانات ملف لوحده) |
+| PhoneInfoga | GPL-3.0 | 45 رابط + تحليل رقم لـ +12025550123 |
+| OTInstaller | Apache-2.0 | `ot list` عرض 66 أداة، `ot doctor` شغال |
+
+**٣) الفحص الهجومي المرخّص (بإذن كتابي فقط، الاختبار على سيرفر محلي 127.0.0.1:9099):**
 
 | الأداة | الرخصة | الحالة | نتيجة الاختبار |
 |---|---|---|---|
-| Nmap | GPL-2.0 | متحقَّق | `nmap -sT -p 9099 -Pn 127.0.0.1` → Host is up، 9099/tcp open |
+| Nmap | GPL-2.0 | متحقَّق | `nmap -sT -p 9099 -Pn 127.0.0.1` ← Host is up، 9099/tcp open |
 | Nikto | GPL-2.0 | متحقَّق | Nikto 2.6.1: 8137 طلب، 8 ملاحظات في 5 ثواني |
-| sqlmap | GPL-2.0 | لسه بيتحقق | أرشيفه ما استخرجش صح وthirdparty.six مش بيتحمّل |
-| Hydra | AGPL-3.0 | لسه بيتحقق | محتاج libsybdb.so.5 مش متاحة في الساندبوكس |
-
-أدوات DDoS وإغراق الرسائل والمكالمات وتوليد البرمجيات الضارة مستبعدة من المشروع بالكامل.
-
-## الفئة التانية — أدوات بترخيصها (كلها متحقَّق منها)
-
-| الأداة | الرخصة | طريقة الدخول | نتيجة الاختبار الحقيقي |
-|---|---|---|---|
-| Sherlock | MIT | خارجي (pip) | 4 نتائج لـ johndoe: GitHub, Reddit, Pinterest, Telegram |
-| Maigret | MIT | خارجي (pip) | 73 نتيجة لـ johndoe، منها إنستجرام |
-| Holehe | GPL-3.0 | خارجي (pip) | 6 مواقع من 121 لـ johndoe@example.com |
-| user-scanner | MIT | خارجي (pip) | 465 نتيجة (محتاجة مراجعة — فيها إيجابيات كاذبة) |
-| WhatsMyName | CC BY-SA 4.0 | ملف بيانات + فحص داخلي | 3 نتائج من 6 مواقع |
-| PhoneInfoga | GPL-3.0 | باينري خارجي | 45 رابط + تحليل رقم لـ +12025550123 |
-| OTInstaller | Apache-2.0 | باينري خارجي | `ot list` عرض 66 أداة، `ot doctor` شغال |
+| sqlmap | GPL-2.0 | متاحة كأداة خارجية · مش متجربة هنا | أرشيفها ما استخرجش صح في بيئة الاختبار وthirdparty.six مش بيتحمّل |
+| Hydra | AGPL-3.0 | متاحة كأداة خارجية · مش متجربة هنا | الباينري محتاج مكتبة libsybdb.so.5 مش متاحة في بيئة الاختبار |
 
 **Blackbird مستبعد**: رخصته CC BY-NC-SA 4.0 (غير تجاري)، فمفيش أي كود أو بيانات منه هنا.
+أدوات إغراق الخدمة (DDoS) وإغراق الرسائل والمكالمات وتوليد البرمجيات الضارة مستبعدة من المشروع بالكامل.
 
-## التشغيل السريع
+## التشغيل المحلي (وحدة الأدوات)
 
 ```
 cd tools/mrnetwork-osint
@@ -55,44 +79,47 @@ pip install sherlock-project maigret holehe user-scanner
 python3 run.py
 ```
 
-الواجهة تفتح على `http://127.0.0.1:8765`. التفاصيل الكاملة في `docs/tools.html`
-و`tools/mrnetwork-osint/INSTALL.md`.
+الواجهة تفتح على `http://127.0.0.1:8765`. التفاصيل الكاملة في
+[صفحة الدليل](https://prince8013.github.io/mr-network-cybersecurity/tools.html) و`tools/mrnetwork-osint/INSTALL.md`.
+
+## التراخيص
+
+- كود المشروع وأدوات Mr Network: **Mr Network License 1.0** — كل الحقوق محفوظة، استخدام شخصي، وممنوع النشر أو إعادة التوزيع من غير إذن كتابي. انظر `LICENSE` (إنجليزي) و`LICENSE-AR.md` (عربي).
+- الأدوات الخارجية: كل أداة برخصتها — `THIRD-PARTY-NOTICES.md` و`LICENSES/`.
+- الخطوط (Cairo وOrbitron): SIL OFL 1.1، مضمّنة محليًا في `docs/assets/fonts/`.
+
+## تحذير Holehe
+
+Holehe بيتحقق من التسجيل في بعض المواقع عن طريق صفحة «نسيت كلمة السر»، فممكن يوصّل رسالة
+إعادة تعيين لصاحب الإيميل. كلمة السر مش بتتغير. الواجهة بتطلب تأكيد صريح قبل تشغيله،
+والـ CLI محتاج `--accept-risk`.
+
+## الاستخدام المسؤول
+
+الأدوات دي passive: بتقرأ صفحات عامة بس. استخدمها على بياناتك أو بموافقة صريحة.
+الفحص الكثيف على مواقع مش بتاعتك ممكن يخالف شروط استخدامها. وأدوات الفحص الهجومي
+لازم تكون بإذن كتابي من صاحب الهدف.
 
 ## هيكل المستودع
 
 ```
 mr-network-cybersecurity/
-├── docs/                          صفحة GitHub Pages
-│   ├── index.html                 صفحة الهبوط
+├── docs/                          جذر GitHub Pages
+│   ├── index.html                 الصفحة الرئيسية
 │   ├── tools.html                 دليل الأدوات والتشغيل
-│   └── assets/                    التصميم (Cairo + Orbitron) واللقطات
-├── tools/mrnetwork-osint/         الوحدة: الغلاف + الواجهة + الرخص + INSTALL
+│   ├── self-assessment.html       تقييم الجاهزية (20 سؤال + PDF)
+│   ├── domain-check.html          فحص الدومين (DNS-over-HTTPS)
+│   ├── policy.html                مولّد سياسة أمن المعلومات
+│   └── assets/                    التصميم، الخطوط، واللقطات
+├── tools/mrnetwork-osint/         وحدة الأدوات المحلية
 ├── LICENSES/                      نصوص رخص الأطراف الثالثة
-├── LICENSE                        Mr Network License 1.0 (إنجليزي، معتمد)
-├── LICENSE-AR.md                  نفس الترخيص بالعربي
-├── THIRD-PARTY-NOTICES.md         كل أداة ومؤلفها ورابطها ورخصتها
+├── LICENSE / LICENSE-AR.md        Mr Network License 1.0
+├── THIRD-PARTY-NOTICES.md
 └── README.md
 ```
 
-## التراخيص
-
-- كود المشروع وأدوات Mr Network: **Mr Network License 1.0** — كل الحقوق محفوظة، استخدام شخصي، وممنوع النشر أو إعادة التوزيع من غير إذن كتابي. انظر `LICENSE` و`LICENSE-AR.md`.
-- الأدوات الخارجية: كل أداة برخصتها — `THIRD-PARTY-NOTICES.md` و`LICENSES/`.
-- Holehe وPhoneInfoga (GPL-3.0): كودهم **مش** موجود في المستودع، بيتثبتوا كأدوات
-  خارجية والغلاف بيناديهم كعمليات منفصلة.
-- Blackbird مستبعد لأنه غير تجاري.
-
-## تحذير Holehe
-
-Holehe بيتحقق من التسجيل في بعض المواقع عن طريق صفحة «نسيت كلمة السر»، فممكن
-توصّل رسالة إعادة تعيين لصاحب الإيميل. كلمة السر مش بتتغير. الواجهة بتطلب تأكيد
-صريح قبل تشغيله، والـ CLI محتاج `--accept-risk`.
-
-## الاستخدام المسؤول
-
-الأدوات دي passive: بتقرأ صفحات عامة بس. استخدمها على بياناتك أو بموافقة صريحة.
-الفحص الكثيف على مواقع مش بتاعتك ممكن يخالف شروط استخدامها.
-
 ## الإشراف والتطوير
 
-المهندس أحمد حمدي — Ahmed8013 — Mr Network.
+المهندس أحمد حمدي — Ahmed8013 — Mr Network
+واتساب: 01008013940 · 01274011228 · البريد: Ahmed.Hamdi01008013@gmail.com
+GitHub: [github.com/Prince8013](https://github.com/Prince8013)
