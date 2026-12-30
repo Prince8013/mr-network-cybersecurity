@@ -96,7 +96,7 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
         <button id="restart" class="ghost" disabled>إعادة تشغيل</button>
       </div>
     </div>
-    <div class="term" id="term" tabindex="0"><span style="color:#6b8ba8">// اضغط «ابدأ البيئة» — التحميل ~16 ميجا مرة واحدة، والإقلاع بياخد 15-20 ثانية.</span></div>
+    <div class="term" id="term" tabindex="0"><span style="color:#6b8ba8">// اضغط «ابدأ البيئة» — التحميل ~16 ميجا مرة واحدة من شبكة توصيل (jsDelivr)، والإقلاع بياخد 15-20 ثانية.</span></div>
     <input id="tin" class="term-input" autocomplete="off" spellcheck="false">
     <div class="lab-note">
       البيئة: Alpine Linux 6.6 (i686) + busybox + curl 8.21 داخل v86 (رخصة BSD-2). الأهداف المحلية: <code>127.0.0.1:8080</code> (بوابة قديمة) و<code>127.0.0.1:9001</code> (خدمة إدارية).
@@ -334,16 +334,16 @@ ul.errs li{border-right-color:rgba(255,60,90,.4);background:rgba(255,60,90,.03)}
     btnStart.disabled = true;
     bootStart = performance.now();
     try {
-      if (typeof V86 === 'undefined') await loadScript('assets/v86/libv86.js');
+      if (typeof V86 === 'undefined') await loadScript('https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/libv86.js');
       setStatus('الصورة اتحملت — جاري الإقلاع…', false);
       emu = new V86({
-        wasm_path: 'assets/v86/v86.wasm',
+        wasm_path: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/v86.wasm',
         memory_size: 128 * 1024 * 1024,
         vga_memory_size: 2 * 1024 * 1024,
-        bios: { url: 'assets/v86/seabios.bin' },
-        vga_bios: { url: 'assets/v86/vgabios.bin' },
-        bzimage: { url: 'assets/v86/vmlinuz' },
-        initrd: { url: 'assets/v86/initramfs.cpio.gz' },
+        bios: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/seabios.bin' },
+        vga_bios: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/vgabios.bin' },
+        bzimage: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/vmlinuz' },
+        initrd: { url: 'https://cdn.jsdelivr.net/gh/Prince8013/mr-network-lab-assets@main/initramfs.cpio.gz' },
         cmdline: 'console=ttyS0 quiet noapic nolapic acpi=off pci=off',
         autostart: true,
         disable_speaker: true
