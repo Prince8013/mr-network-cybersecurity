@@ -156,6 +156,10 @@ pre{background:#04101c;border:1px solid var(--border);padding:14px 16px;overflow
 }
 
 /* ═══════════ أدوات تفاعلية: تقييم / فحص دومين / سياسة ═══════════ */
+/* الصفحات الداخلية: الهيدر بياخد مكانه في الصفحة ومش بيركب على المحتوى */
+body.inner header.nav{position:static}
+body.inner .tool-shell{padding:34px clamp(14px,4vw,32px) 70px}
+@media (max-width:640px){body.inner .tool-shell{padding:18px 14px 50px}}
 .tool-shell{max-width:1000px;margin:0 auto;padding:130px clamp(14px,4vw,32px) 70px;position:relative;z-index:2}
 .tool-head{text-align:center;margin-bottom:34px}
 .tool-head h1{font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--white);font-weight:900;line-height:1.3}
@@ -174,6 +178,14 @@ pre{background:#04101c;border:1px solid var(--border);padding:14px 16px;overflow
 .q-opt.sel{border-color:var(--cyan);background:rgba(0,229,255,.08)}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
 button.big{padding:15px 38px;font-size:1rem}
+button{background:var(--cyan);color:var(--dark);border:0;padding:13px 30px;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:.95rem;cursor:pointer;transition:all .3s;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%)}
+button:hover:not(:disabled){background:var(--green);box-shadow:0 0 26px rgba(0,255,136,.35);transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-weight:600;
+  font-size:.8rem;padding:8px 16px;clip-path:none}
+button.ghost:hover:not(:disabled){background:rgba(0,229,255,.1);box-shadow:none;transform:none}
 .result{border:1px solid var(--border);background:rgba(6,14,26,.7);padding:26px;margin-top:26px}
 .score-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
 .score-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;position:relative;
