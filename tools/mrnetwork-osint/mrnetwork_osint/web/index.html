@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Network — وحدة الأدوات</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<header class="nav">
+  <a class="logo" href="#">
+    <svg class="logo-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 6 10v13c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V10L24 3Z" stroke="#00e5ff" stroke-width="1.6"/>
+      <path d="M24 12v22M15 20l9 7 9-7" stroke="#00e5ff" stroke-width="1.4" opacity=".75"/>
+      <circle cx="24" cy="24" r="3" fill="#00ff88"/>
+    </svg>
+    <div>
+      <div class="logo-text">MR NETWORK</div>
+      <div class="logo-sub">CYBERSECURITY TOOLKIT</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <span class="hero-badge"><span></span> محلي ١٠٠٪ · من غير API key</span>
+  </div>
+</header>
+
+<section class="hero-mini">
+  <div class="hero-orbit orbit-1"><div class="orbit-dot"></div></div>
+  <div class="hero-orbit orbit-2"><div class="orbit-dot green"></div></div>
+  <h1 class="hero-title">أدوات <span class="accent" data-text="الأمن السيبراني">الأمن السيبراني</span></h1>
+  <p class="hero-subtitle">اختار الأداة، اكتب القيمة، وشوف النتيجة لايف — كل حاجة بتشتغل على جهازك.</p>
+</section>
+
+<main>
+  <section class="panel reveal">
+    <div class="panel-head">
+      <span class="section-tag">الخطوة ١</span>
+      <h2>اختار الأداة</h2>
+    </div>
+    <div id="tools"></div>
+  </section>
+
+  <section class="panel reveal">
+    <div class="panel-head">
+      <span class="section-tag">الخطوة ٢</span>
+      <h2>اكتب القيمة وشغّل</h2>
+    </div>
+    <form id="form">
+      <div class="row">
+        <input id="value" type="text" placeholder="اسم مستخدم أو إيميل أو رقم أو نطاق" autocomplete="off" spellcheck="false">
+        <button id="run" type="submit">شغّل الفحص</button>
+      </div>
+      <div class="row small">
+        <label>حد أقصى للمواقع: <input id="maxSites" type="number" min="1" max="200" value="40"></label>
+        <span id="hint" class="hint"></span>
+      </div>
+      <p id="warn" class="warn" hidden></p>
+      <label id="confirmBox" class="confirm" hidden>
+        <input type="checkbox" id="confirmChk">
+        <span id="confirmText"></span>
+      </label>
+    </form>
+  </section>
+
+  <section class="panel reveal">
+    <div class="panel-head">
+      <span class="section-tag">الخطوة ٣</span>
+      <h2>النتيجة <span id="counter" class="counter"></span></h2>
+    </div>
+    <div class="row">
+      <button id="expJson" class="ghost" disabled>تصدير JSON</button>
+      <button id="expCsv" class="ghost" disabled>تصدير CSV</button>
+      <span id="state" class="state"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="results">
+        <thead><tr><th>الموقع</th><th>القيمة</th><th>الحالة</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <pre id="log" class="log"></pre>
+  </section>
+
+  <section class="panel reveal">
+    <div class="panel-head">
+      <span class="section-tag">الالتزام القانوني</span>
+      <h2>الرخص والنسب</h2>
+    </div>
+    <ul id="licenses" class="lic"></ul>
+    <p class="hint">كود الوحدة وأدوات Mr Network: <b>Mr Network License 1.0</b> — كل الحقوق محفوظة، واستخدام شخصي.
+      الأدوات الخارجية برخصها: Sherlock وMaigret وuser-scanner (MIT)، Holehe وPhoneInfoga (GPL-3.0، خارجية مش مدمجة)،
+      OTInstaller (Apache-2.0)، قايمة WhatsMyName (CC BY-SA 4.0 كملف بيانات لوحدها).</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">MR NETWORK</div>
+  <div class="footer-sub">CYBERSECURITY · OPEN SOURCE TOOLKIT</div>
+  <div class="footer-copy">
+    إشراف وتطوير: المهندس أحمد حمدي · Ahmed8013<br>
+    واتساب: <a href="https://wa.me/201008013940" target="_blank" rel="noreferrer">01008013940</a> ·
+    بريد: <a href="mailto:Ahmed.Hamdi01008013@gmail.com">Ahmed.Hamdi01008013@gmail.com</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

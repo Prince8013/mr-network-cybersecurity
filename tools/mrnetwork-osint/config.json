@@ -1,0 +1,20 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8765, "auto_open": true },
+  "limits": {
+    "max_concurrent_scans": 1,
+    "max_sites": 40,
+    "delay_between_requests_ms": 800,
+    "timeout_s": 12,
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+  },
+  "tools": {
+    "sherlock": { "command": "", "enabled": true },
+    "maigret": { "command": "", "enabled": true },
+    "holehe": { "command": "", "enabled": true },
+    "user_scanner": { "command": "", "enabled": true },
+    "phoneinfoga": { "command": "", "enabled": true },
+    "otinstaller": { "command": "", "enabled": true },
+    "whatsmyusername": { "command": "", "enabled": true }
+  },
+  "data_file": "data/wmn-data.json"
+}
