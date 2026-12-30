@@ -107,7 +107,7 @@ $('run').onclick = () => {
   const expl = 8.22 * W.AV[av] * W.AC[ac] * W.PR[s][pr] * W.UI[ui];
   let score = 0;
   if (impact > 0) score = s === 'U' ? roundup(Math.min(impact + expl, 10)) : roundup(Math.min(1.08 * (impact + expl), 10));
-  const sev = score === 0 ? ['لا يوجد', 'na'] : score < 4 ? ['منخفضة', 'ok'] : score < 7 ? ['متوسطة', 'warn'] : score < 9 ? ['عالية', 'bad'] : ['حرجة', 'bad'];
+  const sev = score === 0 ? ['لا يوجد · None', 'na'] : score < 4 ? ['منخفضة · Low', 'ok'] : score < 7 ? ['متوسطة · Medium', 'warn'] : score < 9 ? ['عالية · High', 'bad'] : ['حرجة · Critical', 'bad'];
   const vector = 'CVSS:3.1/AV:' + av + '/AC:' + ac + '/PR:' + pr + '/UI:' + ui + '/S:' + s + '/C:' + c + '/I:' + i + '/A:' + a;
   $('res').innerHTML = row('الدرجة الأساسية (Base Score)', score.toFixed(1), sev[1]) +
     row('التصنيف', sev[0], sev[1]) +
