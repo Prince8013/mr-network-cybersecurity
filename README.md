@@ -3,8 +3,8 @@
 أدوات أمن سيبراني و OSINT مفتوحة المصدر، ملفوفة بغلاف واحد وواجهة عربية RTL،
 بتشتغل على جهازك من غير سيرفر مدفوع ومن غير أي API key.
 
-- صفحة الهبوط: `site/index.html`
-- دليل الأدوات والتشغيل: `site/tools.html`
+- صفحة الهبوط: `docs/index.html`
+- دليل الأدوات والتشغيل: `docs/tools.html`
 - الوحدة الجاهزة للنقل لأي مشروع: `tools/mrnetwork-osint/`
 
 
@@ -55,14 +55,14 @@ pip install sherlock-project maigret holehe user-scanner
 python3 run.py
 ```
 
-الواجهة تفتح على `http://127.0.0.1:8765`. التفاصيل الكاملة في `site/tools.html`
+الواجهة تفتح على `http://127.0.0.1:8765`. التفاصيل الكاملة في `docs/tools.html`
 و`tools/mrnetwork-osint/INSTALL.md`.
 
 ## هيكل المستودع
 
 ```
 mr-network-cybersecurity/
-├── site/                          صفحة GitHub Pages
+├── docs/                          صفحة GitHub Pages
 │   ├── index.html                 صفحة الهبوط
 │   ├── tools.html                 دليل الأدوات والتشغيل
 │   └── assets/                    التصميم (Cairo + Orbitron) واللقطات
